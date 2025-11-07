@@ -1,0 +1,155 @@
+import streamlit as st
+
+# ===== PAGE CONFIG =====
+st.set_page_config(page_title="AeroBloom | Home", layout="wide")
+
+# ===== STYLES =====
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(-45deg, #000000, #1a001f, #3a0ca3, #7209b7);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    color: white;
+}
+
+@keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* HEADINGS */
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 4.2em;
+    text-shadow: 0 0 40px #b5179e, 0 0 70px #7209b7;
+    margin-top: 1.3em;
+}
+
+/* SUBTITLE — MADE B I G */
+.subtitle {
+    text-align: center;
+    color: #dcb3ff;
+    font-size: 3.3em; /* << THIS is the new size */
+    font-weight: 600;
+    text-shadow: 0 0 35px #9d4edd, 0 0 75px #7209b7;
+    margin-top: -15px;
+    margin-bottom: 50px;
+    animation: pulseGlow 4s infinite alternate;
+}
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 25px #9d4edd, 0 0 60px #7209b7; }
+    100% { text-shadow: 0 0 45px #b5179e, 0 0 90px #7209b7; }
+}
+
+/* SECTION TITLES */
+h3 {
+    text-align: center;
+    color: #e0aaff;
+    font-size: 2.4em;
+    margin-top: 2.2em;
+    text-shadow: 0 0 25px #9d4edd;
+}
+
+/* PARAGRAPHS */
+p {
+    text-align: center;
+    font-size: 1.7em;
+    color: #f1f1f1;
+}
+
+/* SECTION BOX */
+.section {
+    background: rgba(255,255,255,0.07);
+    border-radius: 25px;
+    padding: 3em;
+    margin: 2.5em 7em;
+    box-shadow: 0 0 40px rgba(114, 9, 183, 0.6);
+    backdrop-filter: blur(12px);
+}
+
+/* LIST STYLE */
+ul {
+    font-size: 1.8em;
+    line-height: 2.1em;
+    color: #fff;
+}
+
+/* BUTTON STYLE */
+.stButton>button {
+    background: linear-gradient(90deg, #7209b7, #b5179e);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 1.3em 3em;
+    font-size: 1.8em;
+    font-weight: bold;
+    box-shadow: 0 0 35px #b5179e;
+    transition: all 0.3s ease-in-out;
+}
+
+.stButton>button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 45px #f72585;
+}
+
+/* FOOTER */
+hr {
+    border: none;
+    border-top: 2px solid rgba(255,255,255,0.25);
+    margin: 3em 6em;
+}
+
+/* BIG COPYRIGHT SIGNATURE */
+.footer-sub {
+    text-align: center;
+    color: #d0b0ff;
+    font-size: 2.3em;
+    opacity: 0.95;
+    font-style: italic;
+    text-shadow: 0 0 35px #b5179e, 0 0 75px #7209b7;
+    margin-bottom: 1em;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# ===== HEADER =====
+st.markdown("<h1>🌿 AeroBloom: Transforming Emissions into Energy</h1>", unsafe_allow_html=True)
+st.markdown("<p class='subtitle'>Science meets sustainability — Let's make Earth bloom ✨</p>", unsafe_allow_html=True)
+
+# ===== INFO SECTIONS =====
+st.markdown("<div class='section'>", unsafe_allow_html=True)
+st.markdown("<h3>⚙️ Reactor System Overview</h3>", unsafe_allow_html=True)
+st.markdown("""
+<ul>
+<li><b>💨 MQ Sensor:</b> Detects CO₂ concentration and sends analog data to the controller.</li>
+<li><b>🌡️ LM35 Sensor:</b> Tracks internal reactor temperature live.</li>
+<li><b>⚡ Relay Module:</b> Controls fans, compressor, and Peltier cooling automatically.</li>
+<li><b>❄️ Peltier Unit:</b> Keeps temperature steady for better gas conversion.</li>
+<li><b>🧠 Arduino Nano / ESP32:</b> Processes all data and runs automation.</li>
+<li><b>🌱 Reactor Chamber:</b> Converts captured CO₂ into energy through chemical reaction.</li>
+</ul>
+""", unsafe_allow_html=True)
+st.markdown("</div>", unsafe_allow_html=True)
+
+st.markdown("<div class='section'>", unsafe_allow_html=True)
+st.markdown("<h3>💡 Why AeroBloom Matters</h3>", unsafe_allow_html=True)
+st.markdown("""
+<ul>
+<li>✅ Converts emissions into clean, reusable energy.</li>
+<li>✅ Smart automation with live monitoring and control.</li>
+<li>✅ Compact, modular, and ready for real-world use.</li>
+<li>✅ Perfect for sustainable innovation showcases.</li>
+</ul>
+""", unsafe_allow_html=True)
+st.markdown("</div>", unsafe_allow_html=True)
+
+# ===== BUTTON =====
+if st.button("⚡ Initialize Reactor"):
+    st.switch_page("pages/neon.py")
+
+# ===== FOOTER =====
+st.markdown("<hr>", unsafe_allow_html=True)
+st.markdown("<p class='footer-sub'>© 2025 AeroBloom — Designed by Adarsh 🌌</p>", unsafe_allow_html=True)
